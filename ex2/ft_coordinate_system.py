@@ -6,24 +6,25 @@ def get_player_pos() -> tuple:
         coords = input("Enter new coordinates as floats in format "
                        "x, y, z': ").split(",")
         vector = 0
+        coords_float: list[float] = []
 
         if len(coords) != 3:
             print("Invalid syntax")
         if len(coords) == 3:
             try:
                 while vector < 3:
-                    coords[vector] = float(coords[vector])
+                    coords_float.append(float(coords[vector]))
                     vector += 1
             except ValueError as e:
                 vector = 0
                 print(e)
         if vector == 3:
             break
-    coords_tuple = tuple(coords)
+    coords_tuple = tuple(coords_float)
     return coords_tuple
 
 
-def ft_coordinate_system():
+def ft_coordinate_system() -> None:
     first_coords = get_player_pos()
     print("Got first tuple", first_coords)
     print(f"It includes"

@@ -4,7 +4,7 @@ args = sys.argv[1:]
 
 
 class InventoryErrors(Exception):
-    def __init__(self, msg):
+    def __init__(self, msg) -> None:
         self._msg = msg
 
     def print_error(self):
@@ -12,11 +12,11 @@ class InventoryErrors(Exception):
 
 
 class RepError(InventoryErrors):
-    def __init__(self, msg):
+    def __init__(self, msg) -> None:
         pass
 
 
-def check_key(inventory, key):
+def check_key(inventory: dict, key: str) -> None:
     if key in dict.keys(inventory):
         msg = f"Redundant item '{key}' - discarding"
         raise RepError(msg)
@@ -39,13 +39,13 @@ def make_inventory() -> dict:
     return inventory
 
 
-def item_percentage(inventory):
+def item_percentage(inventory: dict) -> None:
     for k in dict.keys(inventory):
         print(f"Item {k} represents"
               f" {round(inventory[k]/sum(dict.values(inventory)) * 100, 1)}%")
 
 
-def most_abundant_item(inventory):
+def most_abundant_item(inventory: dict) -> str:
     i = 0
     for key in dict.keys(inventory):
         if i == 0:
@@ -56,7 +56,7 @@ def most_abundant_item(inventory):
     return most_ab_key
 
 
-def least_abundant_item(inventory):
+def least_abundant_item(inventory: dict) -> str:
     i = 0
     for key in dict.keys(inventory):
         if i == 0:

@@ -36,7 +36,7 @@ def remove_elements(event_list) -> typing.Generator[
         yield removed
 
 
-def ft_data_stream():
+def ft_data_stream() -> None:
     print("=== Game Data Stream Processor ===")
     print_events()
     event_list = create_event_list()

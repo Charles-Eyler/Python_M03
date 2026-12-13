@@ -6,21 +6,17 @@ args = sys.argv
 def create_valid_args() -> list:
     valid_args = []
     count = 1
-    error = False
     while count < len(args):
         try:
             valid_args.append(int(args[count]))
         except ValueError:
             print(f"Invalid parameter '{args[count]}'")
-            error = True
         finally:
             count += 1
-    if error is True:
-        scores_not_valid()
     return valid_args
 
 
-def scores_not_valid():
+def scores_not_valid() -> None:
     return print("No scores provided. Usage: python3"
                  " ft_score_analytics.py <score1> <score2> ...")
 
